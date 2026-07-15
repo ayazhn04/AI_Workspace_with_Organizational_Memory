@@ -1,0 +1,94 @@
+You are my senior frontend engineer. I have a React + TypeScript + Vite + Tailwind (Zustand state) hackathon MVP for “Track 4: Platform for team collaboration with AI”.
+
+GOAL (what this product is):
+This is a “team workspace with a memory”.
+Teams communicate via Meetings + Chat. AI converts conversation into structured knowledge:
+- meeting summaries (what happened)
+- decisions (what we agreed)
+- tasks (who does what)
+- deadlines (by when)
+- future events (next meeting, team building, milestones)
+Everything becomes searchable, trackable, and visible in Task Tracker + Calendar.
+Key principle: AI must be trustworthy: it works as “suggest → confirm → apply” (not silently editing everything).
+
+PAGES / NAV (left sidebar anchors):
+- Dashboard (team health, due soon, overdue, blocked)
+- Meetings (archive + meeting details)
+- Task Tracker (all tasks: AI + manual)
+- Calendar (events, deadlines; filter checkboxes)
+- Chat (group and direct messages)
+Plus AI assistant layer (search + navigation + reminders + quick answers).
+
+CORE USER FLOWS:
+1) Meetings:
+- User can upload meeting audio/video (MVP: simulated pipeline).
+- AI output for each meeting must be structured:
+  A) summary (bullets)
+  B) full notes (detailed)
+  C) decisions list
+  D) extracted tasks (title, description, assignee/team, due date if mentioned, source meeting link)
+  E) future events planned
+- UX: clicking a meeting day/meeting item should show summary + decisions + tasks. Tasks connect to tracker + calendar.
+
+2) Chat:
+- Group chats + DMs.
+- Chat is not just talk: it is a signal source for AI.
+- When the user writes something like “I’ll do X by Friday”, AI should create a suggestion (not auto-change):
+  - propose a task and/or deadline/event
+  - suggestion appears in “AI Suggestions” panel
+  - user clicks Apply/Dismiss
+- Message items are clickable and open a Details Drawer.
+
+3) Task Tracker:
+- Contains tasks from meetings (AI-generated), chat detected (AI), and manual tasks.
+- Tasks have: title, description, assignee/team, due date, status, progress %, source (AI/manual), subtasks checklist, comments.
+- Tasks are clickable to open Details Drawer with editable fields.
+- Status: Not started / In progress / Blocked / Done.
+- Progress slider works. Subtasks + comments work.
+
+4) Calendar:
+- Shows tasks (deadlines), meetings, and events.
+- Filter checkboxes: My tasks, Team tasks, Meetings, Events, Deadlines only.
+
+
+5) AI Assistant:
+- should be separate and clicakable to write questions in it - Search + navigation helper.
+- Keyboard shortcut “N” creates a new task and opens it.
+
+WHAT I NEED FROM YOU (Cursor):
+A) Audit and fix bugs:
+- Ensure everything compiles and runs on Vite.
+- Fix TypeScript errors, import paths, missing props, any runtime exceptions.
+- Ensure Zustand store updates correctly and UI reacts to state updates.
+- Fix any issues with Tailwind config, PostCSS, etc.
+
+B) Make it feel like a professional SaaS:
+- Improve UI consistency: spacing, typography, states, empty states, hover, focus rings, responsive layout.
+- Ensure mobile works: hamburger menu opens/closes properly, no overflow issues.
+- Add small UX polish: loading/skeleton states where appropriate, better badges, clear CTAs.
+
+C) Ensure ALL “alive” interactions exist:
+- Clicking task row opens Task Details Drawer.
+- Clicking meeting item opens Meeting Details Drawer.
+- Clicking chat message opens Message Details Drawer.
+- AI Suggestions panel exists and “Apply/Dismiss” works.
+- Upload meeting modal pipeline works and creates a new meeting + meeting event.
+- Dashboard stats update when tasks change.
+- Command palette ⌘K works. “N” new task works.
+
+D) Keep the “trustworthy AI” principle:
+- AI-related actions should appear as suggestions (pending) then require apply/dismiss.
+- Mark AI-created tasks as “AI” source and optionally “needs review” indicator.
+
+DELIVERABLE:
+- Make a final pass through the entire codebase.
+- Provide a list of fixes you applied and why.
+- If you refactor, keep structure clean (components/pages/store/types).
+- Do not add paid libraries.
+E) delete all not needed files that will not crash the codes
+IMPORTANT:
+-  backend is not connected yet, it will be conected only after wholefrontend finished; make the UI believable and polished.
+- Ensure no broken links/routes, no console errors, and smooth navigation.
+- If you see missing features that are easy wins (e.g., empty states, better meeting filters/search), implement them, but do not massively rewrite architecture.
+
+Now inspect my repository and start fixing + enhancing the frontend accordingly.
